@@ -20,6 +20,18 @@
     <title>Dhyan Aaran</title>
   </head>
   <body>
+    <!--
+      Netlify Forms detects forms by parsing the deployed HTML at build time.
+      React renders the real form in the browser, so Netlify never sees it.
+      This hidden copy registers the "contact" form and its fields. Keep the
+      field names in sync with src/components/ContactSection.jsx.
+    -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

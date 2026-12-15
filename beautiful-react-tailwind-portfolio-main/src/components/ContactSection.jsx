@@ -10,22 +10,52 @@ import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 
+// Must match the hidden static form in index.html (Netlify registers it at deploy time).
+const FORM_NAME = "contact";
+const CONTACT_EMAIL = "dhyanaaran66@dal.ca";
+
 export const ContactSection = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // "idle" | "success" | "error" — mirrored in an inline live region so the
+  // result is announced and visible even if the toast is missed.
+  const [status, setStatus] = useState("idle");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
 
     setIsSubmitting(true);
+    setStatus("idle");
 
-    setTimeout(() => {
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Form submission failed with status ${response.status}`);
+      }
+
+      form.reset();
+      setStatus("success");
       toast({
         title: "Message sent!",
         description: "Thank you for your message. I'll get back to you soon.",
       });
+    } catch (error) {
+      console.error(error);
+      setStatus("error");
+      toast({
+        variant: "destructive",
+        title: "Message not sent",
+        description: `Something went wrong. Please try again, or email me at ${CONTACT_EMAIL}.`,
+      });
+    } finally {
       setIsSubmitting(false);
-    }, 1500);
+    }
   };
   return (
     <section id="contact" className="py-24 px-4 relative bg-secondary/30">
@@ -114,7 +144,24 @@ export const ContactSection = () => {
           <div className="bg-card p-8 rounded-lg shadow-xs">
             <h3 className="text-2xl font-semibold mb-6"> Send a Message</h3>
 
-            <form className="space-y-6" onSubmit={handleSubmit}>
+            <form
+              name={FORM_NAME}
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              className="space-y-6"
+              onSubmit={handleSubmit}
+            >
+              {/* Tells Netlify which registered form this submission belongs to */}
+              <input type="hidden" name="form-name" value={FORM_NAME} />
+
+              {/* Honeypot: hidden from people, bots that fill it are discarded by Netlify */}
+              <p className="hidden" aria-hidden="true">
+                <label>
+                  Don&apos;t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
+                </label>
+              </p>
+
               <div>
                 <label
                   htmlFor="name"
@@ -177,8 +224,22 @@ export const ContactSection = () => {
                 )}
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
-                <Send size={16} />
+                <Send size={16} aria-hidden="true" />
               </button>
+
+              <p role="status" aria-live="polite" className="text-sm min-h-5">
+                {status === "success" &&
+                  "Thanks! Your message was sent. I'll get back to you soon."}
+                {status === "error" && (
+                  <span className="text-destructive">
+                    Your message could not be sent. Please try again or email{" "}
+                    <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>
+                      {CONTACT_EMAIL}
+                    </a>
+                    .
+                  </span>
+                )}
+              </p>
             </form>
           </div>
         </div>
