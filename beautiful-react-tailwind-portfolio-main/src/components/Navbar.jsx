@@ -45,7 +45,7 @@ export const Navbar = () => {
         >
           <img
             src={avatarSrc}
-            alt="Dhyan profile"
+            alt="" /* decorative: the name is right next to it */
             className="w-25 h-25 rounded-full object-cover ring-2 ring-primary/30"
             onError={(e) => {
               // Hide if missing image so navbar doesn't look broken

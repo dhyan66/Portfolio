@@ -7,7 +7,9 @@ const projects = [
     title: "DAL Tutor App",
     description:
       "Student support app with backend APIs, payments integration, and KPI-style reporting.",
-    image: "projects/project1.png",
+    image: "images/dalhousie-logo.jpg",
+    imageAlt:
+      "Dalhousie University logo",
     technologies: ["Java", "Spring Boot", "Firebase", "PayPal", "MySQL"],
     links: {
       demo: "",
@@ -20,6 +22,8 @@ const projects = [
     description:
       "Cleaned and analyzed large football datasets and built dashboards to visualize performance trends.",
     image: "projects/project2.png",
+    imageAlt:
+      "Screenshot of The Football Database website's NFL scores page",
     technologies: ["MySQL", "Tableau", "Excel"],
     links: {
       demo: "",
@@ -32,6 +36,8 @@ const projects = [
     description:
       "A fast, responsive portfolio built with React + Tailwind and deployed with modern tooling.",
     image: "projects/project3.png",
+    imageAlt:
+      "Screenshot of this portfolio's dark-mode hero section: \u201cHi, I'm Dhyan Aaran\u201d on a starry background",
     technologies: ["React", "Vite", "Tailwind CSS"],
     links: {
       demo: "https://portfolio-dhyan-aaran.netlify.app/",
@@ -44,6 +50,8 @@ const projects = [
     description:
       "A modern Apple-style website clone with responsive UI and smooth interactions.",
     image: "projects/project4.png",
+    imageAlt:
+      "Screenshot of the Apple website clone: the iPhone 15 Pro hero over the word \u201cTitanium\u201d on black",
     technologies: ["JavaScript", "Vite", "Tailwind CSS"],
     links: {
       demo: "https://dhyanaaple.netlify.app/",
@@ -55,6 +63,8 @@ const projects = [
     title: "3rdARC Productions",
     description: "Photography production company website.",
     image: "projects/project5.png",
+    imageAlt:
+      "Screenshot of the 3rdArc Productions site: logo, gallery navigation and a row of portrait photos",
     technologies: [],
     links: {
       demo: "https://3rdarcproductions.netlify.app/",
@@ -97,7 +107,7 @@ export const ProjectsSection = () => {
                 <div className="h-40 overflow-hidden shrink-0">
                   <img
                     src={imageSrc}
-                    alt={project.title}
+                    alt={project.imageAlt}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     onError={(e) => {
                       e.currentTarget.style.display = "none";

@@ -1,9 +1,6 @@
 import { Briefcase, Code, User } from "lucide-react";
 
 export const AboutSection = () => {
-  // ✅ Works for Netlify/Vercel/GitHub Pages subpaths
-  const dalLogoSrc = `${import.meta.env.BASE_URL}dalhousie-logo.png`;
-
   return (
     <section id="about" className="py-24 px-4 relative">
       <div className="container mx-auto max-w-5xl">
@@ -11,22 +8,16 @@ export const AboutSection = () => {
           About <span className="text-primary"> Me</span>
         </h2>
 
-        {/* ✅ Dalhousie logo right under the heading */}
-        
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <h3>
-              <img
-          src="/projects/project1.png"
-          alt="Dalhousie University logo"
-          className="mx-auto mb-12 h-30 md:h-20w-35opacity-95"
-          onError={(e) => {
-            // hide if file not found so it doesn't look broken
-            e.currentTarget.style.display = "none";
-          }}
-        />
-            </h3>
+            <img
+              src={`${import.meta.env.BASE_URL}images/dalhousie-logo.jpg`}
+              alt="Dalhousie University"
+              width="860"
+              height="573"
+              className="mx-auto h-28 w-auto rounded-md"
+              loading="lazy"
+            />
             <h4>
               Applied CS student, builder, and analyst
             </h4>

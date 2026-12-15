@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { darkLogoClasses, getTechIcon } from "@/lib/techIcons";
 
 const skills = [
   // Development
@@ -7,40 +8,40 @@ const skills = [
     name: "HTML/CSS",
     level: 85,
     category: "development",
-    icon: "https://cdn.simpleicons.org/html5",
+    icon: "HTML/CSS",
   },
   {
     name: "JavaScript",
     level: 80,
     category: "development",
-    icon: "https://cdn.simpleicons.org/javascript",
+    icon: "JavaScript",
     featured: true,
   },
   {
     name: "React",
     level: 75,
     category: "development",
-    icon: "https://cdn.simpleicons.org/react",
+    icon: "React",
     featured: true,
   },
   {
     name: "PHP",
     level: 70,
     category: "development",
-    icon: "https://cdn.simpleicons.org/php",
+    icon: "PHP",
   },
   {
     name: "Java",
     level: 75,
     category: "development",
-    icon: "https://cdn-icons-png.flaticon.com/512/226/226777.png",
+    icon: "Java",
     featured: true,
   },
   {
     name: "Spring Boot",
     level: 70,
     category: "development",
-    icon: "https://cdn.simpleicons.org/springboot",
+    icon: "Spring Boot",
   },
 
   // Data & Analytics
@@ -48,46 +49,46 @@ const skills = [
     name: "SQL / MySQL",
     level: 80,
     category: "data",
-    icon: "https://cdn.simpleicons.org/mysql",
+    icon: "MySQL",
     featured: true,
   },
   {
     name: "Python (pandas, NumPy)",
     level: 75,
     category: "data",
-    icon: "https://cdn.simpleicons.org/python",
+    icon: "Python",
     featured: true,
   },
   {
     name: "Excel (Advanced)",
     level: 85,
     category: "data",
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/microsoftexcel.svg",
+    icon: "Excel",
     featured: true,
   },
   {
     name: "Tableau",
     level: 70,
     category: "data",
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/tableau.svg",
+    icon: "Tableau",
   },
   {
     name: "Power BI",
     level: 60,
     category: "data",
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/powerbi.svg",
+    icon: "Power BI",
   },
   {
     name: "Looker Studio",
     level: 60,
     category: "data",
-    icon: "https://cdn.simpleicons.org/looker",
+    icon: "Looker Studio",
   },
   {
     name: "Google Analytics",
     level: 60,
     category: "data",
-    icon: "https://cdn.simpleicons.org/googleanalytics",
+    icon: "Google Analytics",
   },
 
   // Tools
@@ -95,32 +96,32 @@ const skills = [
     name: "Git / GitHub",
     level: 85,
     category: "tools",
-    icon: "https://cdn.simpleicons.org/github",
+    icon: "GitHub",
     featured: true,
   },
   {
     name: "Jira / Confluence",
     level: 60,
     category: "tools",
-    icon: "https://cdn.simpleicons.org/jira",
+    icon: "Jira",
   },
   {
     name: "Microsoft Office (Teams, Outlook)",
     level: 85,
     category: "tools",
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/microsoftoffice.svg",
+    icon: "Microsoft Office",
   },
   {
     name: "SharePoint",
     level: 70,
     category: "tools",
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/microsoftsharepoint.svg",
+    icon: "SharePoint",
   },
   {
     name: "VS Code",
     level: 85,
     category: "tools",
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/visualstudiocode.svg",
+    icon: "VS Code",
     featured: true,
   },
 ];
@@ -156,27 +157,30 @@ const getInitials = (name) => {
 
 const SkillIcon = ({ skill, size = "md" }) => {
   const sizeClasses = size === "sm" ? "h-6 w-6" : "h-9 w-9";
-  const iconClasses = size === "sm" ? "h-3 w-3" : "h-4 w-4";
+  const iconClasses = size === "sm" ? "h-3.5 w-3.5" : "h-5 w-5";
   const textClasses = size === "sm" ? "text-[8px]" : "text-[9px]";
+  const icon = getTechIcon(skill.icon);
 
+  // Decorative: the skill name is always shown as text right next to it.
   return (
     <span
       className={cn(
-        "relative inline-flex items-center justify-center rounded-full bg-primary/10 text-primary/70 font-semibold",
+        "inline-flex shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold",
         sizeClasses,
         textClasses
       )}
       aria-hidden="true"
     >
-      {getInitials(skill.name)}
-      {skill.icon ? (
+      {icon ? (
         <img
-          src={skill.icon}
+          src={icon.src}
           alt=""
-          className={cn("absolute", iconClasses)}
+          className={cn(iconClasses, icon.dark && darkLogoClasses)}
           loading="lazy"
         />
-      ) : null}
+      ) : (
+        getInitials(skill.name)
+      )}
     </span>
   );
 };
