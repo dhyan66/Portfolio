@@ -213,7 +213,7 @@ export const SkillsSection = () => {
               className={cn(
                 "px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-300 border",
                 activeCategory === category.key
-                  ? "bg-primary text-primary-foreground border-primary/60"
+                  ? "bg-primary-strong text-primary-foreground border-primary-strong"
                   : "bg-card text-foreground hover:bg-primary/10 border-border"
               )}
             >

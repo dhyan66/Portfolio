@@ -3,9 +3,12 @@
   <head>
     <script>
       (function () {
-        const theme = localStorage.getItem("theme");
-        if (!theme || theme === "dark") {
-          localStorage.setItem("theme", "dark");
+        // Mirror ThemeToggle: light by default, dark only if the visitor chose it.
+        // (This used to default to dark, so first visits flashed dark -> light.)
+        if (
+          localStorage.getItem("theme") === "dark" &&
+          localStorage.getItem("themePreferenceSet") === "true"
+        ) {
           document.documentElement.classList.add("dark");
         }
       })();

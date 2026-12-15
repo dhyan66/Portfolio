@@ -28,7 +28,7 @@ export const HeroSection = () => {
             <span className="opacity-0 animate-fade-in-delay-2">Aaran</span>
           </h1>
 
-          <p className="text-xl md:text-2xl font-semibold opacity-0 animate-fade-in-delay-2">
+          <p className="text-xl md:text-2xl font-semibold text-balance opacity-0 animate-fade-in-delay-2">
             {TARGET_ROLE}
           </p>
 
@@ -78,7 +78,7 @@ export const HeroSection = () => {
 
       <a
         href="#about"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center animate-bounce"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center animate-bounce"
       >
         <span className="text-sm text-muted-foreground mb-2">Scroll</span>
         <ArrowDown className="h-5 w-5 text-primary" aria-hidden="true" />

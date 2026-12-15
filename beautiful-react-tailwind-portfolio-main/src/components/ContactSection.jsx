@@ -76,7 +76,7 @@ export const ContactSection = () => {
               Contact Information
             </h3>
 
-            <div className="space-y-6 justify-center">
+            <div className="space-y-6 text-left max-w-sm mx-auto">
               <div className="flex items-start space-x-4">
                 <div className="p-3 rounded-full bg-primary/10">
                   <Mail className="h-6 w-6 text-primary" />{" "}
@@ -111,9 +111,7 @@ export const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="font-medium"> Location</h4>
-                  <a className="text-muted-foreground hover:text-primary transition-colors">
-                    Halifax, NS, Canada
-                  </a>
+                  <p className="text-muted-foreground">Halifax, NS, Canada</p>
                 </div>
               </div>
             </div>
@@ -126,6 +124,7 @@ export const ContactSection = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Dhyan on LinkedIn"
+                  className="p-2 rounded-full hover:text-primary transition-colors"
                 >
                   <Linkedin />
                 </a>
@@ -134,6 +133,7 @@ export const ContactSection = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Dhyan on GitHub"
+                  className="p-2 rounded-full hover:text-primary transition-colors"
                 >
                   <Github />
                 </a>
@@ -141,8 +141,8 @@ export const ContactSection = () => {
             </div>
           </div>
 
-          <div className="bg-card p-8 rounded-lg shadow-xs">
-            <h3 className="text-2xl font-semibold mb-6"> Send a Message</h3>
+          <div className="bg-card p-5 sm:p-8 rounded-lg shadow-xs text-left">
+            <h3 className="text-2xl font-semibold mb-6 text-center">Send a Message</h3>
 
             <form
               name={FORM_NAME}
@@ -175,7 +175,7 @@ export const ContactSection = () => {
                   id="name"
                   name="name"
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-4 py-3 rounded-md border border-foreground/50 bg-background focus:outline-none focus:ring-2 focus:ring-primary"
                   placeholder="Jane Doe"
                 />
               </div>
@@ -193,7 +193,7 @@ export const ContactSection = () => {
                   id="email"
                   name="email"
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-4 py-3 rounded-md border border-foreground/50 bg-background focus:outline-none focus:ring-2 focus:ring-primary"
                   placeholder="jane@example.com"
                 />
               </div>
@@ -211,7 +211,7 @@ export const ContactSection = () => {
                   name="message"
                   required
                   rows={5}
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+                  className="w-full px-4 py-3 rounded-md border border-foreground/50 bg-background focus:outline-none focus:ring-2 focus:ring-primary resize-none"
                   placeholder="Hello, I'd like to talk about..."
                 />
               </div>
