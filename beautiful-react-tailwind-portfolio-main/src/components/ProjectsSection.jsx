@@ -1,75 +1,61 @@
-import { ArrowRight, ExternalLink, Github } from "lucide-react";
-import { TechIcons } from "./TechIcons";
+import { ArrowRight, ExternalLink, Github, Smartphone } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { projects } from "@/data/projects";
+import { TechStack } from "./TechIcons";
 
-const projects = [
-  {
-    id: 1,
-    title: "DAL Tutor App",
-    description:
-      "Student support app with backend APIs, payments integration, and KPI-style reporting.",
-    image: "projects/project1.png",
-    technologies: ["Java", "Spring Boot", "Firebase", "PayPal", "MySQL"],
-    links: {
-      demo: "",
-      github: "https://github.com/dhyan66/DAL-Tutor-APP.git",
-    },
-  },
-  {
-    id: 2,
-    title: "Football Player Database Analysis",
-    description:
-      "Cleaned and analyzed large football datasets and built dashboards to visualize performance trends.",
-    image: "projects/project2.png",
-    technologies: ["MySQL", "Tableau", "Excel"],
-    links: {
-      demo: "",
-      github: "https://github.com/dhyan66/football-database.git",
-    },
-  },
-  {
-    id: 3,
-    title: "Portfolio Website",
-    description:
-      "A fast, responsive portfolio built with React + Tailwind and deployed with modern tooling.",
-    image: "projects/project3.png",
-    technologies: ["React", "Vite", "Tailwind CSS"],
-    links: {
-      demo: "https://portfolio-dhyan-aaran.netlify.app/",
-      github: "https://github.com/dhyan66/Portfolio.git",
-    },
-  },
-  {
-    id: 4,
-    title: "Apple Website Clone",
-    description:
-      "A modern Apple-style website clone with responsive UI and smooth interactions.",
-    image: "projects/project4.png",
-    technologies: ["JavaScript", "Vite", "Tailwind CSS"],
-    links: {
-      demo: "https://dhyanaaple.netlify.app/",
-      github: "https://github.com/dhyan66/Apple_Website_Clone",
-    },
-  },
-  {
-    id: 5,
-    title: "3rdARC Productions",
-    description: "Photography production company website.",
-    image: "projects/project5.png",
-    technologies: [],
-    links: {
-      demo: "https://3rdarcproductions.netlify.app/",
-      github: "https://github.com/dhyan66/3rdARC.git",
-    },
-  },
-];
+const toPublicUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
+
+/**
+ * Shown only in `npm run dev` for fields still set to null in
+ * src/data/projects.js, so missing details are obvious while editing but never
+ * appear on the live site.
+ */
+const DevTodo = ({ children }) =>
+  import.meta.env.DEV ? (
+    <span className="inline-block rounded border border-dashed border-amber-500 px-2 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-300">
+      TODO(dhyan): {children}
+    </span>
+  ) : null;
+
+const Field = ({ label, value, todo }) => {
+  if (!value && !import.meta.env.DEV) return null;
+  return (
+    <div>
+      <dt className="text-xs font-semibold uppercase tracking-wide text-primary">
+        {label}
+      </dt>
+      <dd className="mt-1 text-sm leading-relaxed">
+        {value || <DevTodo>{todo}</DevTodo>}
+      </dd>
+    </div>
+  );
+};
+
+const ProjectImage = ({ project }) => {
+  if (project.image) {
+    return (
+      <img
+        src={toPublicUrl(project.image.src)}
+        alt={project.image.alt}
+        className="h-full w-full object-cover object-top"
+        loading="lazy"
+      />
+    );
+  }
+
+  // No screenshot yet: a neutral, decorative panel instead of a broken image.
+  return (
+    <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-primary/10 p-6 text-primary">
+      <Smartphone className="h-12 w-12" aria-hidden="true" />
+      <DevTodo>add a screenshot</DevTodo>
+    </div>
+  );
+};
+
+const linkClass =
+  "inline-flex items-center gap-2 rounded-full border border-primary/60 px-4 py-1.5 text-sm font-medium text-primary transition-colors duration-300 hover:bg-primary/10";
 
 export const ProjectsSection = () => {
-  const toPublicUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
-
-  // ✅ fixed-size icon wrapper so GitHub icon aligns even when demo is missing
-  const iconSlot =
-    "inline-flex h-9 w-9 items-center justify-center rounded-md text-foreground/80 hover:text-primary transition-colors duration-300";
-
   return (
     <section id="projects" className="py-24 px-4 relative">
       <div className="container mx-auto max-w-5xl">
@@ -78,86 +64,96 @@ export const ProjectsSection = () => {
         </h2>
 
         <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Here are some of my recent projects. Each one was built with attention
-          to detail, performance, and user experience.
+          What each project set out to do, what I did, and what came out of it.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="space-y-10">
           {projects.map((project) => {
-            const imageSrc = project.image?.startsWith("http")
-              ? project.image
-              : toPublicUrl(project.image);
+            const headingId = `project-${project.slug}-title`;
 
             return (
-              <div
-                key={project.id}
-                className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover border flex flex-col"
+              <article
+                key={project.slug}
+                id={`project-${project.slug}`}
+                aria-labelledby={headingId}
+                className="scroll-mt-24 overflow-hidden rounded-lg border bg-card text-left shadow-xs md:grid md:grid-cols-5"
               >
-                {/* Image */}
-                <div className="h-40 overflow-hidden shrink-0">
-                  <img
-                    src={imageSrc}
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
+                <div className="p-4 pb-0 md:col-span-2 md:p-6 md:pr-0">
+                  <div className="aspect-video overflow-hidden rounded-md border">
+                    <ProjectImage project={project} />
+                  </div>
                 </div>
 
-                {/* Content */}
-                <div className="p-6 flex flex-col flex-1">
-                  <TechIcons
-                    technologies={project.technologies}
-                    className="mb-4"
-                  />
+                <div className="space-y-5 p-6 md:col-span-3 md:p-8">
+                  <header className="space-y-2">
+                    {project.label ? (
+                      <p
+                        className={cn(
+                          "inline-block rounded-full px-2.5 py-0.5 text-xs font-medium",
+                          project.practice
+                            ? "border border-dashed border-foreground/40"
+                            : "bg-primary/10 text-primary"
+                        )}
+                      >
+                        {project.label}
+                      </p>
+                    ) : (
+                      <DevTodo>label (client / personal / course?)</DevTodo>
+                    )}
+                    <h3 id={headingId} className="text-xl font-semibold md:text-2xl">
+                      {project.title}
+                    </h3>
+                  </header>
 
-                  <h3 className="text-xl font-semibold mb-1">{project.title}</h3>
+                  <dl className="space-y-4">
+                    <Field label="Problem" value={project.problem} todo="problem" />
+                    <Field label="My role" value={project.role} todo="your role" />
+                    <Field label="Result" value={project.result} todo="result / outcome" />
+                  </dl>
 
-                  <p className="text-muted-foreground text-sm mb-4 min-h-[3.5rem]">
-                    {project.description}
-                  </p>
+                  <div>
+                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-primary">
+                      Stack
+                    </h4>
+                    <TechStack technologies={project.stack} />
+                  </div>
 
-                  {/* ✅ Icon row pinned + horizontally consistent */}
-                  <div className="mt-auto pt-4">
-                    <div className="flex items-center gap-2">
-                      {/* Demo icon slot (always takes space) */}
-                      {project.links.demo ? (
+                  {(project.links.demo || project.links.code) && (
+                    <div className="flex flex-wrap gap-3 pt-1">
+                      {project.links.demo && (
                         <a
                           href={project.links.demo}
                           target="_blank"
                           rel="noreferrer"
-                          className={iconSlot}
-                          aria-label={`Open demo for ${project.title}`}
-                          title="Live Demo"
+                          className={linkClass}
                         >
-                          <ExternalLink size={20} />
+                          <ExternalLink size={16} aria-hidden="true" />
+                          Live site
+                          <span className="sr-only">
+                            {" "}
+                            for {project.title} (opens in a new tab)
+                          </span>
                         </a>
-                      ) : (
-                        // placeholder keeps GitHub icon position consistent
-                        <span className="h-9 w-9" aria-hidden="true" />
                       )}
-
-                      {/* GitHub icon (now always in same spot) */}
-                      {project.links.github ? (
+                      {project.links.code && (
                         <a
-                          href={project.links.github}
+                          href={project.links.code}
                           target="_blank"
                           rel="noreferrer"
-                          className={iconSlot}
-                          aria-label={`Open GitHub repo for ${project.title}`}
-                          title="GitHub Repo"
+                          className={linkClass}
                         >
-                          <Github size={20} />
+                          <Github size={16} aria-hidden="true" />
+                          Code
+                          <span className="sr-only">
+                            {" "}
+                            for {project.title} on GitHub (opens in a new tab)
+                          </span>
                         </a>
-                      ) : (
-                        // optional: if you want alignment even when githubUrl is missing too
-                        <span className="h-9 w-9" aria-hidden="true" />
                       )}
                     </div>
-                  </div>
+                  )}
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
@@ -170,7 +166,7 @@ export const ProjectsSection = () => {
             rel="noreferrer"
             href="https://github.com/dhyan66"
           >
-            Check My GitHub <ArrowRight size={16} />
+            More on my GitHub <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
       </div>

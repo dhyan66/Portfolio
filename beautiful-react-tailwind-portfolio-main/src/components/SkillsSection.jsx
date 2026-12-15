@@ -1,201 +1,175 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { projects } from "@/data/projects";
+import { TechLogo } from "./TechIcons";
 
+// `icon`  — key in src/lib/techIcons.js
+// `stack` — project stack names (src/data/projects.js) that count as using this
+//           skill. "Used in" links are computed from it, so they stay in sync
+//           with the case studies automatically.
+//
+// Skills with no matching project simply show no "Used in" line.
+// TODO(dhyan): if you used any of those in a job, course or project not listed
+// here (e.g. Python, Power BI, Spring Boot), add that project to projects.js.
 const skills = [
   // Development
   {
     name: "HTML/CSS",
-    level: 85,
     category: "development",
-    icon: "https://cdn.simpleicons.org/html5",
+    icon: "HTML/CSS",
+    stack: ["React", "Vite", "Tailwind CSS"],
   },
   {
     name: "JavaScript",
-    level: 80,
     category: "development",
-    icon: "https://cdn.simpleicons.org/javascript",
+    icon: "JavaScript",
+    stack: ["JavaScript", "React", "Vite"],
     featured: true,
   },
   {
     name: "React",
-    level: 75,
     category: "development",
-    icon: "https://cdn.simpleicons.org/react",
+    icon: "React",
+    stack: ["React"],
     featured: true,
   },
-  {
-    name: "PHP",
-    level: 70,
-    category: "development",
-    icon: "https://cdn.simpleicons.org/php",
-  },
+  { name: "PHP", category: "development", icon: "PHP" },
   {
     name: "Java",
-    level: 75,
     category: "development",
-    icon: "https://cdn-icons-png.flaticon.com/512/226/226777.png",
+    icon: "Java",
+    stack: ["Java"],
     featured: true,
   },
-  {
-    name: "Spring Boot",
-    level: 70,
-    category: "development",
-    icon: "https://cdn.simpleicons.org/springboot",
-  },
+  { name: "Spring Boot", category: "development", icon: "Spring Boot" },
 
   // Data & Analytics
   {
     name: "SQL / MySQL",
-    level: 80,
     category: "data",
-    icon: "https://cdn.simpleicons.org/mysql",
+    icon: "MySQL",
+    stack: ["MySQL"],
     featured: true,
   },
   {
     name: "Python (pandas, NumPy)",
-    level: 75,
     category: "data",
-    icon: "https://cdn.simpleicons.org/python",
+    icon: "Python",
     featured: true,
   },
   {
-    name: "Excel (Advanced)",
-    level: 85,
+    name: "Excel",
     category: "data",
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/microsoftexcel.svg",
+    icon: "Excel",
+    stack: ["Excel"],
     featured: true,
   },
-  {
-    name: "Tableau",
-    level: 70,
-    category: "data",
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/tableau.svg",
-  },
-  {
-    name: "Power BI",
-    level: 60,
-    category: "data",
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/powerbi.svg",
-  },
-  {
-    name: "Looker Studio",
-    level: 60,
-    category: "data",
-    icon: "https://cdn.simpleicons.org/looker",
-  },
-  {
-    name: "Google Analytics",
-    level: 60,
-    category: "data",
-    icon: "https://cdn.simpleicons.org/googleanalytics",
-  },
+  { name: "Tableau", category: "data", icon: "Tableau", stack: ["Tableau"] },
+  { name: "Power BI", category: "data", icon: "Power BI" },
+  { name: "Looker Studio", category: "data", icon: "Looker Studio" },
+  { name: "Google Analytics", category: "data", icon: "Google Analytics" },
 
   // Tools
-  {
-    name: "Git / GitHub",
-    level: 85,
-    category: "tools",
-    icon: "https://cdn.simpleicons.org/github",
-    featured: true,
-  },
-  {
-    name: "Jira / Confluence",
-    level: 60,
-    category: "tools",
-    icon: "https://cdn.simpleicons.org/jira",
-  },
+  { name: "Git / GitHub", category: "tools", icon: "GitHub", featured: true },
+  { name: "Jira / Confluence", category: "tools", icon: "Jira" },
   {
     name: "Microsoft Office (Teams, Outlook)",
-    level: 85,
     category: "tools",
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/microsoftoffice.svg",
+    icon: "Microsoft Office",
   },
-  {
-    name: "SharePoint",
-    level: 70,
-    category: "tools",
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/microsoftsharepoint.svg",
-  },
-  {
-    name: "VS Code",
-    level: 85,
-    category: "tools",
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/visualstudiocode.svg",
-    featured: true,
-  },
+  { name: "SharePoint", category: "tools", icon: "SharePoint" },
+  { name: "VS Code", category: "tools", icon: "VS Code", featured: true },
 ];
 
 const categories = [
   { key: "all", label: "All" },
-  { key: "development", label: "Dev" },
+  { key: "development", label: "Development" },
   { key: "data", label: "Data" },
   { key: "tools", label: "Tools" },
 ];
 
-const getLevelLabel = (level) => {
-  if (level >= 85) return "Expert";
-  if (level >= 70) return "Advanced";
-  if (level >= 55) return "Intermediate";
-  return "Beginner";
-};
+const projectsUsing = (skill) =>
+  skill.stack
+    ? projects.filter((project) =>
+        project.stack.some((tech) => skill.stack.includes(tech))
+      )
+    : [];
 
-const getInitials = (name) => {
-  const parts = name
-    .replace(/[^a-zA-Z0-9 ]/g, " ")
-    .split(" ")
-    .filter(Boolean);
+const SkillBadge = ({ skill, size = "md" }) => (
+  // Decorative: the skill name is always shown as text next to it.
+  <span
+    className={cn(
+      "inline-flex shrink-0 items-center justify-center rounded-full bg-primary/10",
+      size === "sm" ? "h-6 w-6" : "h-9 w-9"
+    )}
+    aria-hidden="true"
+  >
+    <TechLogo
+      name={skill.icon}
+      className={size === "sm" ? "h-3.5 w-3.5" : "h-5 w-5"}
+    />
+  </span>
+);
 
-  if (!parts.length) return name.slice(0, 2).toUpperCase();
-
-  return parts
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
-};
-
-const SkillIcon = ({ skill, size = "md" }) => {
-  const sizeClasses = size === "sm" ? "h-6 w-6" : "h-9 w-9";
-  const iconClasses = size === "sm" ? "h-3 w-3" : "h-4 w-4";
-  const textClasses = size === "sm" ? "text-[8px]" : "text-[9px]";
+const SkillCard = ({ skill }) => {
+  const usedIn = projectsUsing(skill);
 
   return (
-    <span
-      className={cn(
-        "relative inline-flex items-center justify-center rounded-full bg-primary/10 text-primary/70 font-semibold",
-        sizeClasses,
-        textClasses
+    <li className="rounded-lg border border-border bg-card/70 p-4 text-left shadow-xs">
+      <div className="flex items-center gap-3">
+        <SkillBadge skill={skill} />
+        <h4 className="font-semibold text-sm">{skill.name}</h4>
+      </div>
+
+      {usedIn.length > 0 && (
+        <div className="mt-3 text-xs">
+          <span className="sr-only">{skill.name} was used in: </span>
+          <span aria-hidden="true" className="mr-1">
+            Used in:
+          </span>
+          <ul className="inline">
+            {usedIn.map((project, i) => (
+              <li key={project.slug} className="inline">
+                <a
+                  href={`#project-${project.slug}`}
+                  className="font-medium text-primary underline-offset-2 hover:underline"
+                >
+                  {project.title}
+                </a>
+                {i < usedIn.length - 1 && ", "}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
-      aria-hidden="true"
-    >
-      {getInitials(skill.name)}
-      {skill.icon ? (
-        <img
-          src={skill.icon}
-          alt=""
-          className={cn("absolute", iconClasses)}
-          loading="lazy"
-        />
-      ) : null}
-    </span>
+    </li>
   );
 };
+
+const SkillGrid = ({ items }) => (
+  <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {items.map((skill) => (
+      <SkillCard key={skill.name} skill={skill} />
+    ))}
+  </ul>
+);
 
 export const SkillsSection = () => {
   const [activeCategory, setActiveCategory] = useState("all");
 
-  const filteredSkills = skills.filter(
-    (skill) => activeCategory === "all" || skill.category === activeCategory
-  );
-
   const featuredSkills = skills.filter((skill) => skill.featured);
 
-  const groupedSkills = categories
+  const visibleGroups = categories
     .filter((category) => category.key !== "all")
+    .filter(
+      (category) =>
+        activeCategory === "all" || category.key === activeCategory
+    )
     .map((category) => ({
       ...category,
       items: skills.filter((skill) => skill.category === category.key),
     }));
+
   return (
     <section
       id="skills"
@@ -208,35 +182,39 @@ export const SkillsSection = () => {
 
         {featuredSkills.length > 0 ? (
           <div className="mb-10">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Top skills
-              </h3>
-            </div>
-            <div className="flex flex-wrap justify-center gap-2">
+            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide">
+              Top skills
+            </h3>
+            <ul className="flex flex-wrap justify-center gap-2">
               {featuredSkills.map((skill) => (
-                <span
+                <li
                   key={skill.name}
-                  className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/70 px-3 py-1.5 text-xs text-foreground/90 shadow-xs"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs shadow-xs"
                 >
-                  <SkillIcon skill={skill} size="sm" />
+                  <SkillBadge skill={skill} size="sm" />
                   {skill.name}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         ) : null}
 
-        <div className="flex flex-wrap justify-center gap-2 mb-8">
+        <div
+          className="flex flex-wrap justify-center gap-2 mb-8"
+          role="group"
+          aria-label="Filter skills by category"
+        >
           {categories.map((category) => (
             <button
               key={category.key}
+              type="button"
+              aria-pressed={activeCategory === category.key}
               onClick={() => setActiveCategory(category.key)}
               className={cn(
                 "px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-300 border",
                 activeCategory === category.key
-                  ? "bg-primary text-primary-foreground border-primary/60"
-	                  : "bg-secondary/70 text-foreground hover:bg-secondary border-border/60"
+                  ? "bg-primary-strong text-primary-foreground border-primary-strong"
+                  : "bg-card text-foreground hover:bg-primary/10 border-border"
               )}
             >
               {category.label}
@@ -244,71 +222,16 @@ export const SkillsSection = () => {
           ))}
         </div>
 
-        {activeCategory === "all" ? (
-          <div className="space-y-8">
-            {groupedSkills.map((group) => (
-              <div key={group.key}>
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                    {group.label}
-                  </h3>
-                  <span className="text-xs text-muted-foreground">
-                    {group.items.length}
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {group.items.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="group rounded-lg border border-border/60 bg-card/70 p-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
-                    >
-                      <div className="flex items-center justify-between gap-3 mb-3">
-                        <div className="flex items-center gap-3">
-                          <SkillIcon skill={skill} />
-                          <h3 className="font-semibold text-sm">{skill.name}</h3>
-                        </div>
-                        <span className="text-xs text-muted-foreground">
-                          {getLevelLabel(skill.level)}
-                        </span>
-                      </div>
-                      <div className="w-full bg-secondary/50 h-1.5 rounded-full overflow-hidden">
-                        <div
-                          className="h-1.5 rounded-full origin-left animate-[grow_1.2s_ease-out] bg-gradient-to-r from-primary via-primary/80 to-primary/60"
-                          style={{ width: skill.level + "%" }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredSkills.map((skill) => (
-              <div
-                key={skill.name}
-                className="group rounded-lg border border-border/60 bg-card/70 p-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
-              >
-                <div className="flex items-center justify-between gap-3 mb-3">
-                  <div className="flex items-center gap-3">
-                    <SkillIcon skill={skill} />
-                    <h3 className="font-semibold text-sm">{skill.name}</h3>
-                  </div>
-                  <span className="text-xs text-muted-foreground">
-                    {getLevelLabel(skill.level)}
-                  </span>
-                </div>
-                <div className="w-full bg-secondary/50 h-1.5 rounded-full overflow-hidden">
-                  <div
-                    className="h-1.5 rounded-full origin-left animate-[grow_1.2s_ease-out] bg-gradient-to-r from-primary via-primary/80 to-primary/60"
-                    style={{ width: skill.level + "%" }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+        <div className="space-y-8">
+          {visibleGroups.map((group) => (
+            <div key={group.key}>
+              <h3 className="mb-3 text-left text-xs font-semibold uppercase tracking-wide">
+                {group.label}
+              </h3>
+              <SkillGrid items={group.items} />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

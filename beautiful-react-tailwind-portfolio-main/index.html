@@ -3,23 +3,76 @@
   <head>
     <script>
       (function () {
-        const theme = localStorage.getItem("theme");
-        if (!theme || theme === "dark") {
-          localStorage.setItem("theme", "dark");
+        // Mirror ThemeToggle: light by default, dark only if the visitor chose it.
+        // (This used to default to dark, so first visits flashed dark -> light.)
+        if (
+          localStorage.getItem("theme") === "dark" &&
+          localStorage.getItem("themePreferenceSet") === "true"
+        ) {
           document.documentElement.classList.add("dark");
         }
       })();
     </script>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dhyan Aaran — Junior Developer &amp; Data Analyst</title>
     <meta
       name="description"
-      content="Dhyan Aaran — Applied Computer Science student and web developer. Projects, skills, and contact."
+      content="Dhyan Aaran: Applied Computer Science student at Dalhousie University, looking for junior developer and data analyst roles. Projects, skills, résumé and contact."
     />
-    <title>Dhyan Aaran</title>
+    <link rel="canonical" href="https://portfolio-dhyan-aaran.netlify.app/" />
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#05080f" media="(prefers-color-scheme: dark)" />
+
+    <!-- Open Graph (LinkedIn, Slack, Facebook, iMessage…). URLs must be absolute. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dhyan Aaran" />
+    <meta property="og:url" content="https://portfolio-dhyan-aaran.netlify.app/" />
+    <meta property="og:title" content="Dhyan Aaran — Junior Developer &amp; Data Analyst" />
+    <meta
+      property="og:description"
+      content="Applied Computer Science student at Dalhousie University. Web development and data analysis projects, skills and contact."
+    />
+    <meta property="og:image" content="https://portfolio-dhyan-aaran.netlify.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Dhyan Aaran, Junior Developer and Data Analyst, Applied Computer Science at Dalhousie University"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dhyan Aaran — Junior Developer &amp; Data Analyst" />
+    <meta
+      name="twitter:description"
+      content="Applied Computer Science student at Dalhousie University. Web development and data analysis projects, skills and contact."
+    />
+    <meta name="twitter:image" content="https://portfolio-dhyan-aaran.netlify.app/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Dhyan Aaran, Junior Developer and Data Analyst, Applied Computer Science at Dalhousie University"
+    />
   </head>
   <body>
+    <!--
+      Netlify Forms detects forms by parsing the deployed HTML at build time.
+      React renders the real form in the browser, so Netlify never sees it.
+      This hidden copy registers the "contact" form and its fields. Keep the
+      field names in sync with src/components/ContactSection.jsx.
+    -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="ui-sans-serif, system-ui, Segoe UI, Roboto, sans-serif">
+<title>Football database schema</title>
+<rect width="960" height="540" fill="#f8fafc"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b58c9"/></marker></defs>
+<path d="M540 143 H500 V103 H422" fill="none" stroke="#6b58c9" stroke-width="2" marker-end="url(#a)"/>
+<path d="M540 177 H465 V115 H422" fill="none" stroke="#6b58c9" stroke-width="2" marker-end="url(#a)"/>
+<path d="M270 290 V196" fill="none" stroke="#6b58c9" stroke-width="2" marker-end="url(#a)"/>
+<text x="282" y="262" font-size="13" fill="#475569" text-anchor="start">ClubID</text>
+<path d="M540 385 H480.0 V351 H422" fill="none" stroke="#6b58c9" stroke-width="2" marker-end="url(#a)"/>
+<path d="M690 290 V230" fill="none" stroke="#6b58c9" stroke-width="2" marker-end="url(#a)"/>
+<text x="702" y="272" font-size="13" fill="#475569" text-anchor="start">MatchID</text>
+<rect x="120" y="48" width="300" height="146" rx="10" fill="#fff" stroke="#94a3b8"/>
+<path d="M120 92 V58 a10 10 0 0 1 10 -10 H410 a10 10 0 0 1 10 10 V92 z" fill="#6b58c9"/>
+<text x="136" y="77" font-size="18" font-weight="700" fill="#fff">Club</text>
+<text x="136" y="114" font-size="15" fill="#0f172a" font-weight="600">ClubID</text>
+<text x="364" y="114" font-size="13" fill="#475569" text-anchor="end">INT</text>
+<rect x="374" y="100" width="32" height="19" rx="9.5" fill="none" stroke="#6b58c9"/>
+<text x="390" y="114" font-size="11" font-weight="700" fill="#6b58c9" text-anchor="middle">PK</text>
+<line x1="120" x2="420" y1="126" y2="126" stroke="#e2e8f0"/>
+<text x="136" y="148" font-size="15" fill="#0f172a">ClubName</text>
+<text x="364" y="148" font-size="13" fill="#475569" text-anchor="end">VARCHAR(50)</text>
+<line x1="120" x2="420" y1="160" y2="160" stroke="#e2e8f0"/>
+<text x="136" y="182" font-size="15" fill="#0f172a">CoachName</text>
+<text x="364" y="182" font-size="13" fill="#475569" text-anchor="end">VARCHAR(50)</text>
+<rect x="540" y="48" width="300" height="180" rx="10" fill="#fff" stroke="#94a3b8"/>
+<path d="M540 92 V58 a10 10 0 0 1 10 -10 H830 a10 10 0 0 1 10 10 V92 z" fill="#6b58c9"/>
+<text x="556" y="77" font-size="18" font-weight="700" fill="#fff">Matches</text>
+<text x="556" y="114" font-size="15" fill="#0f172a" font-weight="600">MatchID</text>
+<text x="784" y="114" font-size="13" fill="#475569" text-anchor="end">INT</text>
+<rect x="794" y="100" width="32" height="19" rx="9.5" fill="none" stroke="#6b58c9"/>
+<text x="810" y="114" font-size="11" font-weight="700" fill="#6b58c9" text-anchor="middle">PK</text>
+<line x1="540" x2="840" y1="126" y2="126" stroke="#e2e8f0"/>
+<text x="556" y="148" font-size="15" fill="#0f172a">HomeClubID</text>
+<text x="784" y="148" font-size="13" fill="#475569" text-anchor="end">INT</text>
+<rect x="794" y="134" width="32" height="19" rx="9.5" fill="none" stroke="#475569"/>
+<text x="810" y="148" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">FK</text>
+<line x1="540" x2="840" y1="160" y2="160" stroke="#e2e8f0"/>
+<text x="556" y="182" font-size="15" fill="#0f172a">AwayClubID</text>
+<text x="784" y="182" font-size="13" fill="#475569" text-anchor="end">INT</text>
+<rect x="794" y="168" width="32" height="19" rx="9.5" fill="none" stroke="#475569"/>
+<text x="810" y="182" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">FK</text>
+<line x1="540" x2="840" y1="194" y2="194" stroke="#e2e8f0"/>
+<text x="556" y="216" font-size="15" fill="#0f172a">Result</text>
+<text x="784" y="216" font-size="13" fill="#475569" text-anchor="end">VARCHAR(10)</text>
+<rect x="120" y="290" width="300" height="214" rx="10" fill="#fff" stroke="#94a3b8"/>
+<path d="M120 334 V300 a10 10 0 0 1 10 -10 H410 a10 10 0 0 1 10 10 V334 z" fill="#6b58c9"/>
+<text x="136" y="319" font-size="18" font-weight="700" fill="#fff">Player</text>
+<text x="136" y="356" font-size="15" fill="#0f172a" font-weight="600">PlayerID</text>
+<text x="364" y="356" font-size="13" fill="#475569" text-anchor="end">INT</text>
+<rect x="374" y="342" width="32" height="19" rx="9.5" fill="none" stroke="#6b58c9"/>
+<text x="390" y="356" font-size="11" font-weight="700" fill="#6b58c9" text-anchor="middle">PK</text>
+<line x1="120" x2="420" y1="368" y2="368" stroke="#e2e8f0"/>
+<text x="136" y="390" font-size="15" fill="#0f172a">FirstName</text>
+<text x="364" y="390" font-size="13" fill="#475569" text-anchor="end">VARCHAR(50)</text>
+<line x1="120" x2="420" y1="402" y2="402" stroke="#e2e8f0"/>
+<text x="136" y="424" font-size="15" fill="#0f172a">LastName</text>
+<text x="364" y="424" font-size="13" fill="#475569" text-anchor="end">VARCHAR(50)</text>
+<line x1="120" x2="420" y1="436" y2="436" stroke="#e2e8f0"/>
+<text x="136" y="458" font-size="15" fill="#0f172a">Position</text>
+<text x="364" y="458" font-size="13" fill="#475569" text-anchor="end">VARCHAR(50)</text>
+<line x1="120" x2="420" y1="470" y2="470" stroke="#e2e8f0"/>
+<text x="136" y="492" font-size="15" fill="#0f172a">ClubID</text>
+<text x="364" y="492" font-size="13" fill="#475569" text-anchor="end">INT</text>
+<rect x="374" y="478" width="32" height="19" rx="9.5" fill="none" stroke="#475569"/>
+<text x="390" y="492" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">FK</text>
+<rect x="540" y="290" width="300" height="180" rx="10" fill="#fff" stroke="#94a3b8"/>
+<path d="M540 334 V300 a10 10 0 0 1 10 -10 H830 a10 10 0 0 1 10 10 V334 z" fill="#6b58c9"/>
+<text x="556" y="319" font-size="18" font-weight="700" fill="#fff">Goal</text>
+<text x="556" y="356" font-size="15" fill="#0f172a" font-weight="600">GoalID</text>
+<text x="784" y="356" font-size="13" fill="#475569" text-anchor="end">INT</text>
+<rect x="794" y="342" width="32" height="19" rx="9.5" fill="none" stroke="#6b58c9"/>
+<text x="810" y="356" font-size="11" font-weight="700" fill="#6b58c9" text-anchor="middle">PK</text>
+<line x1="540" x2="840" y1="368" y2="368" stroke="#e2e8f0"/>
+<text x="556" y="390" font-size="15" fill="#0f172a">PlayerID</text>
+<text x="784" y="390" font-size="13" fill="#475569" text-anchor="end">INT</text>
+<rect x="794" y="376" width="32" height="19" rx="9.5" fill="none" stroke="#475569"/>
+<text x="810" y="390" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">FK</text>
+<line x1="540" x2="840" y1="402" y2="402" stroke="#e2e8f0"/>
+<text x="556" y="424" font-size="15" fill="#0f172a">MatchID</text>
+<text x="784" y="424" font-size="13" fill="#475569" text-anchor="end">INT</text>
+<rect x="794" y="410" width="32" height="19" rx="9.5" fill="none" stroke="#475569"/>
+<text x="810" y="424" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">FK</text>
+<line x1="540" x2="840" y1="436" y2="436" stroke="#e2e8f0"/>
+<text x="556" y="458" font-size="15" fill="#0f172a">MinuteScored</text>
+<text x="784" y="458" font-size="13" fill="#475569" text-anchor="end">INT</text>
+<text x="480.0" y="526" font-size="13" fill="#475569" text-anchor="middle">MySQL schema · arrows point from a foreign key to the table it references</text>
+</svg>
