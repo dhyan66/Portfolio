@@ -34,10 +34,10 @@
   @keyframes pulse-subtle {
     0%,
     100% {
-      opacity: 1;
+      opacity: 0.75;
     }
     50% {
-      opacity: 0.8;
+      opacity: 0.4;
     }
   }
   @keyframes fade-in {
@@ -50,14 +50,18 @@
       transform: translateY(0);
     }
   }
+  /* The streak takes the first ~12% of a long cycle, then the meteor stays
+     hidden, so each one only appears occasionally. */
   @keyframes meteor {
     0% {
       transform: rotate(215deg) translateX(0);
-      opacity: 1;
+      opacity: 0;
     }
-    70% {
-      opacity: 1;
+    2%,
+    9% {
+      opacity: 0.7;
     }
+    12%,
     100% {
       transform: rotate(215deg) translateX(-500px);
       opacity: 0;
@@ -164,11 +168,12 @@
 @utility star {
   @apply absolute rounded-full;
   background-color: hsl(var(--star) / 0.85);
-  box-shadow: 0 0 12px 3px hsl(var(--star-glow) / 0.45);
+  box-shadow: 0 0 6px 1px hsl(var(--star-glow) / 0.3);
 }
 
 @utility meteor {
   @apply absolute rounded-full;
+  opacity: 0; /* hidden until its animation (and delay) runs */
   background-color: hsl(var(--meteor) / 0.6);
   background-image: linear-gradient(
     90deg,
@@ -176,7 +181,7 @@
     hsl(var(--meteor) / 0.5) 50%,
     transparent 100%
   );
-  box-shadow: 0 0 12px 6px hsl(var(--meteor) / 0.3);
+  box-shadow: 0 0 8px 2px hsl(var(--meteor) / 0.2);
 }
 
 #root {
@@ -184,4 +189,30 @@
   margin: 0 auto;
   padding: 0;
   text-align: center;
+}
+
+/* Respect the OS "reduce motion" setting: no entrance animations, bouncing,
+   smooth scrolling or hover zooms. Durations are near-zero rather than none so
+   `forwards` animations (the hero fade-ins) still end visible. StarBackground
+   also drops meteors and twinkling via usePrefersReducedMotion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .card-hover:hover,
+  .cosmic-button:hover,
+  .cosmic-button:active {
+    transform: none !important;
+  }
 }

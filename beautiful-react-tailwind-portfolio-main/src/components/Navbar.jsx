@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { cn } from "../lib/utils";
+import { ThemeToggle } from "./ThemeToggle";
 
 // ✅ Edit these if you want different sections/links
 const navItems = [
@@ -33,20 +34,22 @@ export const Navbar = () => {
     <nav
       className={cn(
         "fixed top-0 left-0 w-full z-40 transition-all duration-300",
-        isScrolled ? "py-3 bg-background/80 backdrop-blur-md shadow-xs" : "py-5"
+        isScrolled ? "py-2 bg-background/80 backdrop-blur-md shadow-xs" : "py-3"
       )}
     >
       <div className="container flex items-center justify-between">
         {/* Brand (Top-left) with Avatar */}
         <a
-          className="text-xl font-bold text-primary flex items-center gap-3"
+          className="text-lg font-bold text-primary flex items-center gap-2.5"
           href="#hero"
           onClick={() => setIsMenuOpen(false)}
         >
           <img
             src={avatarSrc}
             alt="" /* decorative: the name is right next to it */
-            className="w-25 h-25 rounded-full object-cover ring-2 ring-primary/30"
+            className="h-9 w-9 rounded-full object-cover ring-2 ring-primary/30"
+            width="36"
+            height="36"
             onError={(e) => {
               // Hide if missing image so navbar doesn't look broken
               e.currentTarget.style.display = "none";
@@ -60,7 +63,7 @@ export const Navbar = () => {
         </a>
 
         {/* Right side: desktop nav + mobile button */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 md:gap-6">
           {/* Desktop nav */}
           <div className="hidden md:flex space-x-8">
             {navItems.map((item, idx) => (
@@ -75,6 +78,8 @@ export const Navbar = () => {
               </a>
             ))}
           </div>
+
+          <ThemeToggle />
 
           {/* Mobile nav button */}
           <button
